@@ -23,9 +23,9 @@ async def cli_loop(agent: Agent):
     print("\n=== Feargall's Digital Twin ===")
     print(f"Entity context: {agent.entity_context.value}")
     print("Type 'quit' to exit, 'briefing' for morning briefing,")
-    print("'health' for system status, 'credentials' for integration check,")
-    print("'approvals' for pending writes, 'schema' for Airtable schema audit,")
-    print("'sync' for full Airtable sync.\n")
+    print("'briefing-sample' for sample briefing, 'health' for system status,")
+    print("'credentials' for integration check, 'approvals' for pending writes,")
+    print("'schema' for Airtable schema audit, 'sync' for full Airtable sync.\n")
 
     while True:
         try:
@@ -46,7 +46,7 @@ async def cli_loop(agent: Agent):
             continue
 
         if user_input.strip().lower() == "credentials":
-            creds = settings.validate_credentials()
+            creds = get_settings().validate_credentials()
             print("\n  Integration Credentials Status")
             print("  " + "-" * 34)
             for name, configured in creds.items():
@@ -77,9 +77,14 @@ async def cli_loop(agent: Agent):
             cache = AirtableCache()
             generator = BriefingGenerator(cache)
             briefing = generator.generate()
-            import json
-            print(json.dumps(briefing.to_dict(), indent=2))
+            print(briefing.format_text())
             cache.close()
+            continue
+
+        if user_input.strip().lower() == "briefing-sample":
+            from twin.briefing import BriefingGenerator
+            briefing = BriefingGenerator.generate_sample()
+            print(briefing.format_text())
             continue
 
         if user_input.strip().lower() == "schema":
