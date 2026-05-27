@@ -1,0 +1,11 @@
+.env
+*.log
+data/
+logs/
+agents/*/workspace
+agents/*/logs
+nginx/ssl/
+node_modules/
+__pycache__/
+.DS_Store
+CREDENTIALS.txt

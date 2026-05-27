@@ -1,0 +1,6 @@
+py-clob-client
+websockets
+PyYAML
+python-dotenv
+eth-account
+httpx

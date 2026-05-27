@@ -1,0 +1,21 @@
+polymarket:
+  host: "https://clob.polymarket.com"
+  ws_host: "wss://ws-subscriptions-clob.polymarket.com/ws/market"
+  chain_id: 137
+  market_token_yes: "YES_TOKEN_ADDRESS_HERE"
+  market_token_no: "NO_TOKEN_ADDRESS_HERE"
+  market_id: "MARKET_ID_HERE"
+
+strategy:
+  target_spread: 0.02              # 2% target spread
+  base_order_size: 10.0            # Initial order size in USDC
+  min_order_size: 1.00             # Dust & Minimum order size in USDC
+  max_position_size: 100.0         # Inventory limit before skewing kicks in
+  expiry_cutoff_seconds: 30        # Stop quoting < 30s before expiry (The Cliff Effect)
+
+risk:
+  binance_ws_url: "wss://stream.binance.com:9443/ws/btcusdt@aggTrade"
+  binance_volatility_threshold: 0.0015  # 0.15% move in 2 seconds triggers Toxic Flow kill switch
+  reconciliation_interval: 2.0          # 2s High-Frequency Orderbook sync timing (Ghost order mitigation)
+  gas_tip_buffer_gwei: 50.0             # Additional GWEI applied to critical Cancels (Gas Buffer)
+

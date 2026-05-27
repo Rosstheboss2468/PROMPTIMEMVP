@@ -1,0 +1,79 @@
+oersoanlBRdGot it — Feargall's Personal Agent BRD, full feature build, technical builder audience, tonight. No choices, just ship.
+
+Let me pull the current state of that doc so the prompts hit the actual gaps, not generic ones.I have enough. Here's the full prompt sequence to bulk out Feargall's Personal Agent BRD tonight, ordered so each one feeds the next. Run them in order — paste each as a fresh prompt in this chat. I've grouped them so you can see the shape, but execute top to bottom.
+
+---
+
+## **Block 1 — Technical Foundation (run first, everything else depends on these)**
+
+**Prompt 1.** "Write a new Section: System Architecture Overview for the Personal Agent BRD. Cover: orchestration layer, LLM gateway, memory/context store, integration bus, Airtable as MDM, voice interface stack, web UI layer, and external service connectors. Include a component diagram description the builder can implement. Specify which components are bought vs. built, with justification per the third-party-first principle."
+
+**Prompt 2.** "Write a new Section: Data Model & Storage. Document every entity the twin operates on — Candidates, Companies, Positions, Waves, Deals, Clients, Contacts, Tasks, Events, Communications, Content Items, Domains, Trust Rules. For each: source system, ownership, sync direction, write permissions, retention. Include a logical ERD description."
+
+**Prompt 3.** "Write a new Section: Integration Specifications. For each external system — Airtable, LinkedIn Recruiter, LinkedIn (public), Gmail, Google Calendar, WhatsApp, Dropbox, WordPress, Sendgrid, YAMM, Brdg, Luma, Circle, Zoom/phone, Otter or equivalent — define: API used, auth method, read/write scope, rate limits, fallback if unavailable, MVP vs. later phase."
+
+**Prompt 4.** "Write a new Section: Authentication, Authorisation & Session Management. Cover SSO model for V1 (twin navigates Feargall to auth provider), session continuity across voice/screen/mobile, multi-user model for Joe/Marisa/Joel access, domain-based access control implementation, and the upgrade path to password handling in V2."
+
+---
+
+## **Block 2 — Core Functional Specs (the meat of the build)**
+
+**Prompt 5.** "Expand Section 10 Morning Briefing into a full functional spec. For each of the 6 lanes, define: generation trigger (time/event), upstream queries against Airtable and other sources, ranking algorithm for what surfaces, item format (title, context, suggested action, confidence), Feargall's review/approve UI, what happens after approval, exception handling when data is stale or missing. Include sample JSON payload per item."
+
+**Prompt 6.** "Write a new Section: Voice Interaction Specification. Cover wake/invoke pattern, ambient listening rules, voice-to-visual handoff, real-time meeting capture mode (when Feargall is leading vs. attending), background transcription, speaker diarisation, post-call summary generation, push-to-action from voice (e.g. 'add that to Joel's queue'). Specify the tech stack — STT provider, TTS, latency targets, offline behaviour."
+
+**Prompt 7.** "Expand Section 9 Matching & Connection Logic into a full algorithm spec. For each of Modes 1–6, write: input signals, weighting per variable, scoring formula, tie-breakers, output format (ranked list with rationale strings), thresholds for surfacing, feedback loop when Feargall accepts/rejects a match. Address the Tenure Rating algorithm gap from Section 18 explicitly."
+
+**Prompt 8.** "Write a new Section: Communication Drafting Engine. Cover all outbound formats — LinkedIn InMail, LinkedIn DM, email (Gmail and Sendgrid mass), WhatsApp to Joel/team, Brdg double opt-in intros, candidate follow-ups, client BD outreach, content posts. For each: input context the twin uses, template library lookup, tone matching to Feargall's voice, length targets, review UI, send mechanism, tracking and reply detection."
+
+**Prompt 9.** "Expand Section 11 Workflow Automation. Write detailed specs for: Airtable view creation and candidate cycling (the major time suck), missing-company cleanup queue, tag suggestion workflow, boolean string generation and refinement, auto-anonymise and post JD to WordPress, YAMM/Sendgrid segment building, cycler URL watchlist monitoring, InMail template selection per wave."
+
+**Prompt 10.** "Write a new Section: Information Ingestion Pipeline. Cover ingestion from: voice notes, physical diary photos, emails (Gmail), Word docs in Dropbox, WhatsApp threads, meeting recordings, LinkedIn saved articles, newsletter inboxes, calendar entries. For each: capture method, OCR/transcription, entity extraction (people, companies, dates, actions, decisions), routing to the right Airtable record or task, dedupe logic."
+
+---
+
+## **Block 3 — Cross-Cutting & Operational**
+
+**Prompt 11.** "Expand Section 13 Content Engine into a full spec. Cover: ingestion of the 30+ article library, topic generation algorithm (2 short-form video ideas per article), batch handling rule, Enterprise Ireland pre-session memo generation using Mode 4 IP framework, CFO/COO Summit tracker (sponsor re-engagement, save-the-date list, speaker shortlist), content curation feed monitoring, LinkedIn share copy drafting, newsletter snippet generation."
+
+**Prompt 12.** "Write a new Section: Notification & Alerting. Define every event that should trigger a notification to Feargall: stalled deals, BD follow-ups due, candidate replies, calendar conflicts, DIVF inbound, monetisation flags, tax residency thresholds, social follow-up windows. For each: trigger condition, channel (push, voice, briefing lane), urgency, snooze rules."
+
+**Prompt 13.** "Expand Section 16 Trust & Autonomy Model into a phased gating spec. Define the explicit criteria, metrics, and review cadence required to move each action type from Draft-only → Selective autonomy → Full delegation. Include rollback mechanism, audit log requirements, and override UX."
+
+**Prompt 14.** "Write a new Section: Security, Privacy & Compliance. Cover: anonymisation pipeline before external LLM calls, encryption at rest and in transit, audit logging spec, data residency, GDPR data subject rights implementation (export, deletion, mirroring), retention policy per data type, breach response, third-party processor list with DPAs, candidate PII handling under US recruiting law."
+
+**Prompt 15.** "Write a new Section: Multi-User & Team Model. Resolve the Joe/Marisa/Joel access TBC from Section 18. Define: does each team member have their own twin instance, a shared instance with role-based views, or read-only access through Feargall's twin. Cover task delegation flow, shared deal visibility, and the Cand owner / Client owner field semantics in the twin."
+
+**Prompt 16.** "Write a new Section: Entity-Specific Workflows. Write detailed sub-sections for each operating entity — Glenborn, DIN, DI, DIVF, Personal — covering: data flags and segmentation in shared Airtable, twin's specific behaviours per entity, commercial vs. not-for-profit handling, monetisation flag logic for free advisory, DIVF light-touch monitoring rules, personal lane treatment of NYC/East Hampton/Ireland context."
+
+---
+
+## **Block 4 — Build, Test, Operate**
+
+**Prompt 17.** "Expand Section 17 Phased Build Plan into a sprint-level breakdown. For each of the 3 phases, write: weekly sprint goals, deliverables, dependencies, acceptance criteria, demo scenarios, sign-off gate before next phase. Add a Phase 0 covering data prep and the Section 18 TBCs that must close before Phase 1 starts."
+
+**Prompt 18.** "Write a new Section: Acceptance Criteria & Test Scenarios. For each major feature (morning briefing, matching modes, communication drafting, workflow automation, ingestion), write Given/When/Then test scenarios the builder can execute. Include edge cases — stale data, conflicting records, ambiguous matches, Feargall override patterns."
+
+**Prompt 19.** "Write a new Section: Operational Runbook. Cover daily/weekly/monthly maintenance, model fine-tuning cadence on Feargall's voice and matching feedback, Airtable schema change protocol, third-party API deprecation handling, incident response, on-call expectations."
+
+**Prompt 20.** "Write a new Section: Success Metrics & KPIs. Define quantitative measures for: time saved per workflow, briefing accuracy (Feargall acceptance rate per lane), match quality (Mode 1–6 hit rate), pipeline forecast accuracy, BD follow-up compliance, candidate cycle time reduction, content output cadence. Specify the dashboard the builder ships alongside the twin."
+
+**Prompt 21.** "Write a new Section: Risks, Assumptions & Dependencies. Comprehensive register covering: LinkedIn API/ToS risk for plugin and cycler workflows, Airtable scaling limits at 25K+ companies, voice latency at production load, model hallucination in matching rationale, Feargall adoption risk, Joel/Joe/Marisa change management, third-party vendor concentration. For each: likelihood, impact, mitigation, owner."
+
+**Prompt 22.** "Resolve every item in Section 18 Open Items & Outstanding TBCs. For each, write the proposed resolution the builder should implement absent further input from Feargall — Tenure rating algorithm, DIVF portfolio list structure, DIN entity flag, Irish affinity backfill strategy, morning briefing format, Joe/Marisa access, tax residency tracking, Brdg integration, WordPress/Sendgrid setup. Mark each as 'PROPOSED — pending Feargall sign-off'."
+
+---
+
+## **Block 5 — Final Pass**
+
+**Prompt 23.** "Write a new Section: Glossary & Reference. Define every term, acronym, and entity used in the BRD — Waves, Deals, Modes 1–6, RAG, DI/DIN/DIVF, Cúpla, Brdg, cycler, plugin, missing-company queue, tag inheritance, etc. Builder-facing, no ambiguity."
+
+**Prompt 24.** "Write an Executive Summary for the front of the BRD — 1 page, builder audience, covering: what the twin is, why it exists, the two-layer model (Chief of Staff + Connection Intelligence), the 3-phase build, the trust-based autonomy model, the critical dependencies, and the definition of done for V1."
+
+**Prompt 25.** "Now do a consistency pass across the entire bulked-out BRD. Flag contradictions, undefined references, sections where detail level varies, and anything a builder would have to ask Feargall about before starting. Output as a numbered remediation list."
+
+---
+
+That's 25 prompts. Run them sequentially — by the end you'll have a fully fleshed-out, builder-ready BRD covering architecture, data, integrations, every functional area, security, ops, metrics, risks, and a closed-out TBC list.
+
+Ready when you are — paste Prompt 1 and we go.

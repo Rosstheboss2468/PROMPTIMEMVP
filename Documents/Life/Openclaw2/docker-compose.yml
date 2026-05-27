@@ -1,0 +1,710 @@
+version: '3.8'
+
+services:
+  # ==========================================================================
+  # Reverse Proxy (Nginx)
+  # ==========================================================================
+  nginx:
+    image: nginx:alpine
+    container_name: openclaw-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./ssl:/etc/nginx/ssl:ro
+      - ./logs/nginx:/var/log/nginx
+    depends_on:
+      - agent-01
+      - agent-02
+      - agent-03
+      - agent-04
+      - agent-05
+      - agent-06
+      - agent-07
+      - agent-08
+      - agent-09
+      - agent-10
+      - agent-11
+      - agent-12
+      - agent-13
+      - agent-14
+      - agent-15
+      - agent-16
+    networks:
+      - openclaw-network
+
+  # Agent 1
+  agent-01:
+    image: ubuntu:22.04
+    container_name: agent-01
+    restart: unless-stopped
+    hostname: agent-01
+    environment:
+      - AGENT_NAME=Agent 1
+      - AGENT_ID=agent-01
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-01/workspace:/workspace
+      - ./agents/agent-01/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-01/config:/config
+      - ./logs/agent-01:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 2
+  agent-02:
+    image: ubuntu:22.04
+    container_name: agent-02
+    restart: unless-stopped
+    hostname: agent-02
+    environment:
+      - AGENT_NAME=Agent 2
+      - AGENT_ID=agent-02
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-02/workspace:/workspace
+      - ./agents/agent-02/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-02/config:/config
+      - ./logs/agent-02:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 3
+  agent-03:
+    image: ubuntu:22.04
+    container_name: agent-03
+    restart: unless-stopped
+    hostname: agent-03
+    environment:
+      - AGENT_NAME=Agent 3
+      - AGENT_ID=agent-03
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-03/workspace:/workspace
+      - ./agents/agent-03/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-03/config:/config
+      - ./logs/agent-03:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 4
+  agent-04:
+    image: ubuntu:22.04
+    container_name: agent-04
+    restart: unless-stopped
+    hostname: agent-04
+    environment:
+      - AGENT_NAME=Agent 4
+      - AGENT_ID=agent-04
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-04/workspace:/workspace
+      - ./agents/agent-04/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-04/config:/config
+      - ./logs/agent-04:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 5
+  agent-05:
+    image: ubuntu:22.04
+    container_name: agent-05
+    restart: unless-stopped
+    hostname: agent-05
+    environment:
+      - AGENT_NAME=Agent 5
+      - AGENT_ID=agent-05
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-05/workspace:/workspace
+      - ./agents/agent-05/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-05/config:/config
+      - ./logs/agent-05:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 6
+  agent-06:
+    image: ubuntu:22.04
+    container_name: agent-06
+    restart: unless-stopped
+    hostname: agent-06
+    environment:
+      - AGENT_NAME=Agent 6
+      - AGENT_ID=agent-06
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-06/workspace:/workspace
+      - ./agents/agent-06/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-06/config:/config
+      - ./logs/agent-06:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 7
+  agent-07:
+    image: ubuntu:22.04
+    container_name: agent-07
+    restart: unless-stopped
+    hostname: agent-07
+    environment:
+      - AGENT_NAME=Agent 7
+      - AGENT_ID=agent-07
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-07/workspace:/workspace
+      - ./agents/agent-07/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-07/config:/config
+      - ./logs/agent-07:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 8
+  agent-08:
+    image: ubuntu:22.04
+    container_name: agent-08
+    restart: unless-stopped
+    hostname: agent-08
+    environment:
+      - AGENT_NAME=Agent 8
+      - AGENT_ID=agent-08
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-08/workspace:/workspace
+      - ./agents/agent-08/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-08/config:/config
+      - ./logs/agent-08:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 9
+  agent-09:
+    image: ubuntu:22.04
+    container_name: agent-09
+    restart: unless-stopped
+    hostname: agent-09
+    environment:
+      - AGENT_NAME=Agent 9
+      - AGENT_ID=agent-09
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-09/workspace:/workspace
+      - ./agents/agent-09/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-09/config:/config
+      - ./logs/agent-09:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 10
+  agent-10:
+    image: ubuntu:22.04
+    container_name: agent-10
+    restart: unless-stopped
+    hostname: agent-10
+    environment:
+      - AGENT_NAME=Agent 10
+      - AGENT_ID=agent-10
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-10/workspace:/workspace
+      - ./agents/agent-10/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-10/config:/config
+      - ./logs/agent-10:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 11
+  agent-11:
+    image: ubuntu:22.04
+    container_name: agent-11
+    restart: unless-stopped
+    hostname: agent-11
+    environment:
+      - AGENT_NAME=Agent 11
+      - AGENT_ID=agent-11
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-11/workspace:/workspace
+      - ./agents/agent-11/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-11/config:/config
+      - ./logs/agent-11:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 12
+  agent-12:
+    image: ubuntu:22.04
+    container_name: agent-12
+    restart: unless-stopped
+    hostname: agent-12
+    environment:
+      - AGENT_NAME=Agent 12
+      - AGENT_ID=agent-12
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-12/workspace:/workspace
+      - ./agents/agent-12/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-12/config:/config
+      - ./logs/agent-12:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 13
+  agent-13:
+    image: ubuntu:22.04
+    container_name: agent-13
+    restart: unless-stopped
+    hostname: agent-13
+    environment:
+      - AGENT_NAME=Agent 13
+      - AGENT_ID=agent-13
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-13/workspace:/workspace
+      - ./agents/agent-13/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-13/config:/config
+      - ./logs/agent-13:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 14
+  agent-14:
+    image: ubuntu:22.04
+    container_name: agent-14
+    restart: unless-stopped
+    hostname: agent-14
+    environment:
+      - AGENT_NAME=Agent 14
+      - AGENT_ID=agent-14
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-14/workspace:/workspace
+      - ./agents/agent-14/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-14/config:/config
+      - ./logs/agent-14:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 15
+  agent-15:
+    image: ubuntu:22.04
+    container_name: agent-15
+    restart: unless-stopped
+    hostname: agent-15
+    environment:
+      - AGENT_NAME=Agent 15
+      - AGENT_ID=agent-15
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-15/workspace:/workspace
+      - ./agents/agent-15/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-15/config:/config
+      - ./logs/agent-15:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Agent 16
+  agent-16:
+    image: ubuntu:22.04
+    container_name: agent-16
+    restart: unless-stopped
+    hostname: agent-16
+    environment:
+      - AGENT_NAME=Agent 16
+      - AGENT_ID=agent-16
+      - CLAUDE_CODE_OAUTH_TOKEN=${CLAUDE_CODE_OAUTH_TOKEN}
+      - CLAUDE_CODE_MAX_OUTPUT_TOKENS=${CLAUDE_CODE_MAX_OUTPUT_TOKENS}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./agents/agent-16/workspace:/workspace
+      - ./agents/agent-16/skills:/skills
+      - ./skills/shared:/skills/shared:ro
+      - ./agents/agent-16/config:/config
+      - ./logs/agent-16:/logs
+    working_dir: /workspace
+    command: /bin/bash -c "apt-get update && apt-get install -y curl && tail -f /dev/null"
+    networks:
+      - openclaw-network
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G
+
+  # Infrastructure
+  postgres:
+    image: postgres:15-alpine
+    container_name: openclaw-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+      - ./config/postgres:/docker-entrypoint-initdb.d:ro
+    networks:
+      - openclaw-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openclaw"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: openclaw-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - ./data/redis:/data
+    networks:
+      - openclaw-network
+
+  minio:
+    image: minio/minio:latest
+    container_name: openclaw-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+    volumes:
+      - ./data/minio:/data
+    ports:
+      - "9001:9001"
+    networks:
+      - openclaw-network
+
+networks:
+  openclaw-network:
+    driver: bridge

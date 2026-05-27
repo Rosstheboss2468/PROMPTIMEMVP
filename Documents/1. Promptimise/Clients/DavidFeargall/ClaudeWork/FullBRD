@@ -1,0 +1,965 @@
+PERSONAL AGENT
+BUSINESS REQUIREMENTS DOCUMENT
+Feargall Kenny / Glenborn / Digital Irish Network / Digital Irish / DIVF
+Version 3.0 | May 2026 | CONFIDENTIAL
+1. Purpose & Philosophy
+This document captures the requirements for a Digital Twin built for Feargall Kenny. It covers his
+professional and personal operating needs across five contexts: Glenborn Corp (commercial
+executive search), Digital Irish Network / DIN (future commercial entity, not yet live), Digital Irish / DI
+(not-for-profit diaspora organisation), DIVF (early-stage Irish startup fund, reduced involvement over
+time), and his personal life across NYC, East Hampton, and Ireland.
+The twin exists to operationalise the core intellectual property of Feargall's professional life: the logic
+of human connection. It makes those connections faster, smarter, and more consistently — across
+recruiting placement, career advisory, business development, diaspora networking, capital
+introductions, content curation, and advisory to European firms entering the US market.
+The twin serves two equally important and deeply integrated functions:
+• Chief of Staff layer: Runs Feargall's world — pipeline, finance, team coordination, personal
+logistics, content, communications, and reading/curation. Surfaces what needs attention
+today.
+• Connection Intelligence layer: Operationalises Feargall's IP — who should meet whom,
+why, when, and how. This is not a feature of the twin; it is its primary purpose. The Chief of
+Staff layer exists to feed it.
+Design principle: The morning briefing is not a task list. It is a daily prompt for connection —
+surfacing the right people to contact, introduce, or move forward, grounded in live pipeline data,
+relationship context, and Feargall's matching logic.
+2. Operating Entities
+The twin must hold five distinct operating contexts and apply each with appropriate logic and
+commercial framing:
+Entity Status Description Twin's Role
+Glenborn Corp Live —
+commerci
+al
+Boutique executive search. SaaS
+GTM and Asset Management
+roles. ICs to CROs.
+VC/PE-backed clients. 20%
+foreign-HQ'd. NYC-based.
+Full pipeline, BD, candidate
+matching, forecast, team
+coordination, content, US market
+advisory.
+Digital Irish
+Network (DIN)
+Future —
+not yet live
+Commercial entity being built on
+a monetisation licence from DI.
+Potential projects include: events,
+database concierge work, foreign
+incubator, and other TBD
+commercial activities. Will
+leverage the shared database.
+Plan and track DIN project
+development. Apply Glenborn
+matching logic plus Irish affinity
+layer. Flag monetisation
+opportunities. Support
+commercial project execution as
+DIN activates.
+Digital Irish
+(DI)
+Live —
+not-for-pro
+fit
+Parent diaspora organisation.
+Feargall is founder. Owns the
+database and grants DIN its
+commercial licence. Events,
+community, network building.
+Support DI events (invitations,
+session matching, follow-ups).
+Irish affinity matching for
+community introductions. Team
+coordination with DI staff.
+DIVF Live —
+reducing
+Early-stage Irish startup fund.
+Feargall is backing out over time.
+Participates in investor calls,
+triages inbound funding requests,
+makes portfolio introductions,
+reads portfolio updates.
+Light touch. Monitor email for
+DIVF items. Surface in morning
+briefing only when action
+required. Portfolio intros handled
+as Mode 3 connections.
+Personal Ongoing NYC, East Hampton, Ireland.
+Social connections, events,
+sports, family, content reading.
+Event matching, social
+introductions, follow-up prompts,
+travel logistics, content curation.
+3. Team
+The twin must understand who belongs to which entity, how tasks flow, and how Feargall
+communicates with each person.
+3.1 Glenborn
+Person Role How Twin Interacts
+Joel Sourcing
+Associate
+Primary daily interface. Twin surfaces his task queue from
+Waves toggles. Feargall uses twin to draft WhatsApp/email
+instructions for Joel. Key workflows: LinkedIn boolean searches,
+cycler management, InMail outreach, candidate data entry,
+post-cycler cleanup.
+Joe Recchia Sr. VP
+Recruiter
+Shared mandates. Owns certain client relationships.
+Collaborates on Deals table. Joint client calls with Feargall. Twin
+tracks shared deals by Client owner field.
+Marisa Allan Sr. VP
+Recruiter
+Same as Joe. Owns specific client relationships and candidate
+pipelines.
+3.2 Digital Irish Network (DIN)
+Person Role How Twin Interacts
+David Beatty DIN Lead Primary DIN operational contact. Twin surfaces DIN action items
+and drafts communications for Feargall to send to David.
+3.3 Digital Irish (DI)
+Person Role How Twin Interacts
+Gavin DI Team Twin surfaces DI event and network action items. Drafts
+communications for Feargall's review.
+Sarah DI Team As above.
+Gene DI Team As above.
+Dave DI Team As above.
+Jack DI Team As above.
+3.4 DIVF
+Person Role How Twin Interacts
+Marty DIVF Team Light touch. Twin monitors for DIVF-related items requiring
+Feargall's input.
+Marius DIVF Team As above.
+Darragh DIVF Team As above.
+3.5 Family
+Person Notes
+Deirdre Twin supports logistics, scheduling, and personal calendar items relevant to family.
+Cliona As above.
+Colin As above.
+Ava As above.
+4. Data Hierarchy
+All operational data lives in a single Airtable base (ID: app0P2B4Nmqp1QMQN). The hierarchy
+below governs how everything relates. Understanding it is essential for the twin to navigate correctly.
+4.1 The Five-Level Hierarchy
+Level Scale Description
+All Companies 25,00
+0+
+The wide pool. Every firm tracked — clients, prospects, candidate
+employers, competitors, ecosystem participants. Industry, vertical, and
+persona tags applied. Asset management fields built in (AUM, fund
+type, rank, strategy). Irish connection field exists.
+Clients 351 Subset of All Companies. Current clients, past clients, very active
+prospects. BD/CRM layer: named contacts, follow-up dates, priority,
+contract details, client blurb.
+Positions 1–ma
+ny
+per
+Client
+Active and past roles Glenborn is engaged to fill. Multiple positions can
+run simultaneously per client. Financial/forecast layer: fee %, salary
+range, retainer, close probability, forecast, net forecast.
+Waves / Searches 1–ma
+ny
+per
+Positi
+on
+Each wave = one discrete sourcing effort. Either an Airtable database
+search with filters, or (more commonly) a LinkedIn Recruiter project
+folder run by Joel containing multiple saved boolean searches. Three
+toggle fields drive the Feargall/Joel workflow loop. Waves are the
+operational equivalent of Feargall's daily active search activity notes.
+Deals 1 per
+Candi
+date
+×
+Positi
+on
+Junction record: one specific candidate being evaluated for one
+specific role. Contains deal stage, FK comments, comp at deal level,
+candidate owner, client owner.
+4.2 Candidates — Central Node
+Candidates are the central node in the data model. They connect upward to Companies (via
+employment history, driving tag inheritance), sideways to Waves (the sourcing effort that surfaced
+them), and downward to Deals (their active evaluations for specific positions). A candidate can be in
+multiple waves and multiple deals simultaneously.
+Connection How It Works
+Candidate →
+Companies
+Employment history. Each company worked for contributes industry,
+vertical, and persona tags to the candidate's total experience profile via tag
+inheritance.
+Candidate → Waves 'Tied to what wave' field links a candidate to the sourcing effort that found
+them. Enables tracking of which boolean strategy is producing results.
+Candidate →
+Positions (via Deals)
+Deals table is the junction. A candidate enters a Deal record when they are
+actively being considered for a specific position. Stage field tracks where
+they are in that process.
+Candidate → Events Invite and CFO event fields link candidates to specific events. Session
+matching (who should attend which session) is managed primarily within
+the Candidates table.
+⚠ Tag inheritance only triggers when a candidate's employer exists as a linked company
+record in All Companies. Raw text company names from the plugin/cycler do NOT trigger
+inheritance. The missing-company cleanup queue is a standing data quality priority.
+5. Events Layer
+Events are a significant operational context for both Glenborn and Digital Irish. The twin must
+understand how event logistics and candidate/contact matching work.
+5.1 Event Types
+• Glenborn events: The CFO/COO Summit (annual, private markets audience) and similar
+professional gatherings. Feargall is the host. Attendees are drawn from the candidate and
+client databases.
+• Digital Irish events: Diaspora business networking events, panels, dinners. Attendees
+drawn from the DI/DIN contact database. Irish affinity matching drives invitation logic.
+• Third-party events: Conferences, trade shows, Enterprise Ireland sessions, dinners hosted
+by others. Feargall attends, meets people, and makes connections in the room.
+5.2 Event Matching Logic
+When Feargall knows who is coming to an event — via a guest list, LinkedIn profiles, or advance
+research — the twin can pre-load matching context. This is one of the most powerful applications of
+the connection intelligence layer:
+• Given a list of attendees (names, LinkedIn URLs, or imported profiles), the twin
+cross-references the Candidates and All Companies tables to surface existing relationship
+context.
+• For each attendee, it identifies: who else at the event they should meet and why
+(functional/industry/affinity overlap), any existing Glenborn or DI relationship context, and any
+open positions or BD opportunities they are relevant to.
+• The twin generates a pre-event briefing: a short dossier on key attendees and a list of
+prioritised introductions for Feargall to make in the room.
+• Post-event: twin prompts follow-up within 48 hours for every new contact made. Captures
+key signals (notes for dinner, Invite, CFO event, Irish AM list fields in Candidates table).
+5.3 Session Scheduling
+For structured events with multiple sessions or breakouts, candidates and contacts are matched to
+specific sessions based on their profile — function, seniority, industry, vertical, and affinity. This
+matching is done primarily within the Candidates table using the Invite and CFO event fields,
+supplemented by manual assignment.
+Twin role: Pre-event briefing generation from attendee lists. In-room introduction prompts.
+Post-event follow-up queue within 48 hours. Session assignment matching for structured events.
+6. Airtable Table Schemas
+The following summarises field categories for each table. All data lives in base
+app0P2B4Nmqp1QMQN. DIN will use the same base with an entity flag. DIVF is currently
+unstructured (email + weekly call only).
+6.1 All Companies (242 fields)
+Category Key Fields
+Identity Company_name, Description, WEBSITE, LInkedin_URL, Year Founded,
+Stock Symbol
+Location City, State, Country, HQ country — clean dropdowns plus raw lookup fields
+Taxonomy Industry tags, vertical tags+, Persona tags+, parent, ALL_INDUSTRY_TAGS,
+ALL_VERTICAL_TAGS, ALL_PERSONA_TAGS, Functional tags
+Company Data Stage, Employees, Business type (b2b/b2c), last funding, Total_funding,
+Valuation, Revenues, YoY Employee Growth, Sales employee %, Open roles
+by function
+Asset Management AUM in BILLIONS, privatecreditrank, creditAUM, Infra rank, Infra AUM,
+Hedgestrategy, Hedge AUM, Real estate rank, Realestate AUM, Hedge rank,
+Inv bank rank, privateequity rank, Front/Middle/Back, FedRAMP Status
+Key Contacts CRO profile, CEO profile, CFO, COO, CTO, CAO, Head of AI, HR contacts,
+Target people — linked to candidate records
+BD / CRM client status?, Prospect status, BD priority, FK target, FK commentary,
+Glenborn fit, Glenborn interest, outreach dates, Prospecting activity
+Ecosystem Competes with, investors, ecosystems, Martec Category, Martec Subcategory,
+Crunchbase URL
+Irish / Diaspora irish connection, Project Europe Peeps
+Recruiting Candidate names, Deals, Wave/Search/Task list, Position Names, Brief for
+bios
+Admin flag, Owner, Date added, modified date, Joel Task list, joel notes for outreach
+6.2 Industry Tags (816 tags)
+Field Description
+Industry Tags Core tag. 816 unique tags covering all B2B SaaS and financial services
+verticals.
+parent_tgs Parent category. 143 unique values. Enables broader sourcing sweeps.
+vertical_tags Default customer vertical. 50 unique values (e.g. finserv, retail-ecommerce,
+agency-media, cpg, pharma).
+Functional_tags Default buyer persona. 30 unique values (e.g. HR, Marketing, GM, Finance,
+Sales, Operations).
+Co Count Companies carrying this tag. Range 0–792, avg 37. 22 orphaned tags with
+zero companies.
+Glenborn priority Recruiting activity level: 0.5, 1, 2, 3, 'toobig'. Drives sourcing prioritisation.
+Other utility Client-specific overlays. E.g. Keychain tags: ERP, GRC, CAREFUL,
+SECONDARY.
+6.3 Candidates (317 fields)
+Category Key Fields
+Core Identity Candidate, First name, Title, Function, Level_Tags, Finance Level, School,
+Colleges, Start_of_Career, Start_of_Sales_Career, # of years experience,
+age, Visa
+Contact & Location Email, Corp_email, Phone, New_linkedin_URL, City (clean dropdown), State
+(clean dropdown), Country, current_city (raw), current_state (raw), Region
+Plugin / Cycler Raw
+Fields
+Referring_page_job_title, open_to_opps, Date_open_to_opps, latest tenure,
+Last_Role_Start_Date, Tenure Rating, Current_firm (raw),
+Activelinkcurrentfirm (linked record), Check firm flag, result_city, result_state
+Taxonomy Tags Company_tags, Function_Tags, ALL INDUSTRY Tags, ALL VERTICAL Tags,
+ALL PERSONA Tags, Expat Tags, Skill Tags, Diversity_Tags, Country affinity,
+Glenborn_Affinity
+Affinity & Personal Gender, irish affinity, Irish?, Expat Tags, Country affinity, Personal Details,
+Phone Manner, Personality traits, notes for dinner, Invite, CFO event, Irish AM
+list
+Comp & Career Base Salary deets, OTE Comp deets, Exec Comp Details, Bonus Comp, AUM
+current, Platform_exposure, tech scale (1–10), Remote tolerance, Farmer,
+Growth Stage
+Glenborn
+Assessment
+Glenborn Rating, Glenborn Comments, Notes FK, fk comments, Priority,
+Mismatch, Target_candidate?, client_placement_history?
+Bio Pipeline Bio Input, Bio Ready? (toggle), Final Bio to Customer, Chat GPT bio, Resume
+Parsed, Google drive resume, Joels Bio
+Events Invite, CFO event, Irish AM list — links to specific events this candidate is
+invited to or attending
+Pipeline Deals (linked), Tied to what wave, Pool for what position, Position Names
+(linked), Deal stage, Owner
+6.4 Clients / BD Tickler (31 fields, 351 records)
+Category Key Fields
+Identity Client_ID (composite), All Companies (linked), Client contacts (named),
+Owner, lead source
+BD Outreach Engine Next FU date, Last FU date, Last #jobs check, PriorityBD (numeric), Status,
+FU notes, Notes, Interactions copy
+Commercial contract (file link), Terms, ATS
+Content Assets Backgrounder link, Decks/attachs, Video links, Client blurb (for
+candidate-facing use)
+Pipeline Position Names (linked — all open roles at this client)
+6.5 Positions (17 fields)
+Field Description
+Position Name Composite key: Client | Role | Location
+Role name / Status /
+Company / City
+Core identification and status fields
+# roles / % of base /
+BaseLow / Base
+High
+Mandate scope and salary range — comp matching source
+Retainer paid / $$ on
+table
+Revenue tracking
+Close Probability /
+3rd party % /
+Forecast / Net
+forecast
+Financial forecasting layer. Net forecast is the primary Finance lane KPI.
+6.6 Waves / Searches (19 fields)
+The operational engine of Joel's daily sourcing and Feargall's review process. Three toggle fields
+drive the workflow loop.
+Field Description
+Search / proj status TOGGLE 1 — Joel's status: 'JOEL In progress', 'JOEL Complete', 'On hold'
+Review status TOGGLE 2 — Feargall's queue: 'Owner TO Start', 'In progress', 'Complete'.
+Primary trigger for Search Strategy morning briefing lane.
+Email status TOGGLE 3 — Outreach: 'Joel done', 'pending'
+#infolder Pool size — candidates in this LinkedIn Recruiter folder
+URL4 project/sheet Direct link to LinkedIn Recruiter project folder
+Joel Search.
+Comments
+Timestamped boolean string notes and keyword iterations — version history
+of sourcing approach
+Joel email comments Running log of InMail batches: count + date
+6.7 Deals (19 fields)
+Junction table: one candidate being evaluated for one specific position.
+Field Description
+Stage Where this candidate sits in the process for this role
+FK comments Feargall's role-specific notes on this candidate — separate from general
+Glenborn Comments
+Cand owner / Client
+owner
+Which Glenborn recruiter owns each relationship: fk / joe / marisa
+Base Salary / OTE
+Comp
+Candidate's stated comp at deal level — compared against position
+BaseLow/Base High
+7. Data Entry Workflow
+Candidate data enters the system through three modes. The Chrome plugin is the entry point for
+both manual and automated (cycler) data ingestion. The twin must understand the distinction
+between raw (indicative) and clean (structured) fields.
+7.1 Mode 1 — Manual Plugin
+Feargall or Joel opens a LinkedIn profile and fires the Chrome plugin. For new candidates and
+deliberate revisits.
+• Auto-populated: full name, 3 most recent companies (linked if in DB), Function (defaults to
+'Sales' — must be overridden for non-sales), most recent title (raw), tenure dates, open to
+work status, latest city (raw), latest stage (raw).
+• Manually added: City (clean dropdown), State (clean dropdown), email, additional tags
+beyond company inheritance.
+• Wanted enhancement: capture career start date automatically to calculate total years of
+experience.
+• Wanted enhancement: tenure rating algorithm (especially for sales candidates) to display in
+plugin and write to Airtable.
+7.2 Mode 2 — Cycler (Part of Chrome Plugin)
+The cycler is a function of the Chrome plugin that runs automated sweeps of a saved URL watchlist
+in the background, without manual profile visits.
+• Auto-refreshed: open to work status + date, latest title (raw), latest city (raw), latest stage
+(raw), latest company (raw text — not linked record), latest tenure.
+⚠ Cycler writes raw text only. No tag inheritance triggers. City stays dirty. Latest
+company is unlinked — the missing-company cleanup queue must be worked manually.
+Open to work date is a high-value recency signal for outreach timing.
+7.3 Mode 3 — Post-Cycler Manual Cleanup
+• Company reconciliation: Match raw 'latest company' text → linked company record. A flag
+field identifies missing links — Joel's primary cleanup queue.
+• Function & Seniority review: Group candidates by title change pattern (e.g. all new 'VP of
+Sales' titles together) and review in bulk to update Function and Level_Tags.
+• City/State update: If raw city indicates a move, update clean City and State dropdowns
+manually.
+7.4 Airtable View Creation (Current Time Suck)
+A significant manual overhead today is creating filtered Airtable views of target candidates meeting
+specific criteria for a given search, cycling them through the plugin for status updates, then manually
+updating function, level, location, and company links. This is a prime candidate for partial
+automation.
+Wanted workflow: Twin helps define the filter criteria for a candidate view per active search,
+generates the Airtable filter logic, and after cycler sweep surfaces the cleanup queue (missing
+companies, function/level changes, city moves) as a structured task list for Joel.
+8. Taxonomy Architecture
+The tag taxonomy is the matching engine powering all connection modes. It is applied identically
+across Glenborn and DIN — the only difference is the Irish affinity layer added for DIN matching.
+8.1 Tag Structure
+Tag Level Count Description
+Core Industry Tag 816 Primary classification of what a company does. E.g. 'payroll',
+'salestech', 'coreecommerce', 'assetmgt'.
+Parent Tag 143 Broader grouping. E.g. 'hcm' groups payroll, benefits, workforce.
+Enables wider sourcing sweeps without overfitting.
+Vertical Tag 50 Default customer vertical. E.g. 'finserv', 'retail-ecommerce',
+'agency-media', 'cpg'.
+Persona Tag 30 Default buyer persona. E.g. 'HR', 'Marketing', 'GM', 'Finance',
+'Sales'.
+Glenborn Priority 0.5–3,
+'toobig'
+How actively Glenborn recruits here. 'Toobig' = parent-context only,
+not for direct sourcing.
+Other Utility Client-spe
+cific
+Focused campaign overlays. E.g. Keychain: ERP, GRC,
+CAREFUL, SECONDARY.
+8.2 Tag Inheritance
+• Candidates inherit all tags from every company they have worked for across their career.
+• Total tag set = union of all company tags + manually added personal tags (Expat Tags, Skill
+Tags, Diversity_Tags, Country affinity, Colleges, Platform_exposure, AUM current, Finance
+Level).
+• Inheritance only triggers when employer is a linked company record — not from raw cycler
+text.
+8.3 Boolean Sourcing Rules
+• Title anchor: Use the core function term as the sole title-level anchor (e.g. 'sales',
+'governance', 'account management'). Do not combine multiple title terms.
+• Keywords field: All discriminating terms go in keywords — industry signals, product names,
+ecosystem companies, seniority indicators.
+• Drift prevention: For specialist roles (e.g. model risk, AI governance) anchor on
+regulatory/framework terms to prevent surfacing adjacent but incorrect profiles.
+• Catch-all variants: Always produce a broad catch-all string alongside the precise string.
+Prioritise coverage in early waves; tighten in later waves.
+• Joel Search Comments in Waves is the version history of boolean evolution per search. Twin
+reads and learns from it.
+8.4 Proactive Tag Suggestions (Wanted Workflow)
+The twin should proactively suggest industry tags for companies — both for newly added companies
+and for existing companies that may be mis-tagged or under-tagged:
+• New company added: Twin reviews the company description, website, ecosystem
+placement, and known competitors, then suggests core industry tag, parent tag, default
+vertical, and default persona from the existing taxonomy. Flags edge cases where no
+existing tag fits well as taxonomy extension candidates.
+• Existing company audit: For companies with thin tag coverage or outdated tags (e.g. a
+company that has pivoted or been acquired), twin surfaces a suggested update. Triggered
+by: company description changes, acquisition events, or periodic review of low-Co-Count
+tags.
+• Ecosystem map ingestion: When Feargall reviews a new ecosystem map (Lumascape,
+MAD AI, Chief Martec, etc.), twin helps batch-add new companies with suggested tags,
+accelerating the database enrichment workflow.
+9. Matching & Connection Logic
+The twin operationalises Feargall's connection-making across six modes. Modes 1 and 2 are
+Glenborn-specific. Mode 3 is Glenborn BD. Mode 4 is advisory to European firms. Mode 5 extends
+Modes 1–3 with the Irish affinity layer for DIN. Mode 6 is personal and event-based.
+Key principle: Glenborn matching and DIN matching use the same taxonomy and the same logic.
+DIN adds the Irish/expat affinity layer on top. They are not separate systems — they are the
+same system with an additional filter.
+9.1 Mode 1 — Candidate to Position (Recruiting Match)
+The core Glenborn workflow. Matching a candidate to a specific open role. Feargall's recruiter logic
+— taught publicly in the Job Search Masterclass:
+Ra
+nk
+Variable Match Criteria Airtable Source
+1 Function Hard match. Non-negotiable.
+Inconsistent function history
+penalised.
+Function_Tags (candidate) vs. role
+function
+2 Seniority Hard match. Level_Tags must
+meet or exceed role requirements.
+Finance Level used for asset
+management roles.
+Level_Tags, Finance Level vs. role
+seniority
+3 Industry Strong preference. Either industry
+OR vertical required; both
+preferred.
+ALL INDUSTRY Tags vs. client
+industry tags
+4 Vertical Strong preference. Vertical overlap
+with client's target verticals.
+ALL VERTICAL Tags vs. client vert
+tags
+5 Comp Candidate stated expectations
+within role BaseLow–Base High.
+Flag gaps >15%. Source of truth is
+candidate-stated expectations —
+salary history questions illegal in
+many US jurisdictions.
+Base Salary deets, OTE Comp
+deets vs. BaseLow/Base High
+(position)
+6 Location Clean City/State matches role
+location. Remote tolerance applied
+where role permits.
+City, State, Remote tolerance vs.
+position city/Regions
+7 Tenure Solid tenure preferred. Frequent
+short stints flagged. Tenure Rating
+field used.
+Tenure Rating, latest tenure
+8 DEI / Diversity Client-driven primarily. Gender and
+Diversity_Tags applied when client
+specifies. Glenborn also
+proactively surfaces diverse
+candidates.
+Gender, Diversity_Tags
+9 Education Role-dependent. More important in
+asset management and specialist
+roles. Credentials tracked in Skill
+Tags.
+Colleges, Skill Tags
+10 Platform Exposure For roles requiring specific
+system/platform experience (e.g.
+particular ATS, CRM, financial
+platforms, or governance tools).
+Platform_exposure
+11 Visa Assumed eligible unless Visa field
+flags restriction. Note H-1B, E-type,
+O-1, J-1 holders.
+Visa
+9.2 Mode 2 — Candidate to Market (Career Advisory)
+Feargall advising a candidate on job search strategy. The Job Search Masterclass is the IP
+framework. This is equally about positioning advice — how to frame a background, use titles
+strategically, optimise LinkedIn profile and resume text to make experience relevant and
+discoverable:
+• Input: candidate's full tag set, comp, location, tenure, education, affinity.
+• Target company output: filtered list from All Companies by matching tags and Glenborn
+priority.
+• Positioning advice: which function/seniority/industry combination to lead with; how to frame
+career transitions; what to emphasise on LinkedIn and resume to trigger recruiter matching
+logic.
+• LinkedIn/resume optimisation: descriptive titles that match function, keyword density for
+recruiter search visibility, competitor association, achievement framing (performance match),
+management scope (seniority match), industry/client name-dropping (vertical match).
+• Key rules: changing function is very hard; keeping industry AND vertical maximises earnings;
+OK to change one but not both; if relocating, keep everything else constant.
+• Twin drafts a target list and positioning narrative for Feargall's review.
+9.3 Mode 3 — Glenborn Recruiting BD (Firm to Ecosystem)
+Glenborn's own business development. Connecting target firms to Glenborn's services, or
+connecting existing clients to candidates and ecosystem contacts that add value. This is
+Glenborn-specific BD — distinct from Mode 4 (which is about advising Irish/European firms on their
+own BD in the US).
+• Cold outreach: Twin drafts cold email to CRO or CEO of a target prospect. References a
+specific pain point — open roles on their careers page, recent funding, headcount growth
+signal.
+• Warm outreach: Twin drafts warm email to existing client or active prospect with a specific
+introduction offer or value-add nudge.
+• Trigger signals: New open roles (Last #jobs check), recent funding
+(Crunchbase/PeerSignal), headcount growth, new position added to Positions table.
+• Output: drafted outreach email with context on both parties for Feargall's review.
+9.4 Mode 4 — GTM Advice European Firm to US Market (Advisory)
+Feargall advising Irish and European firms on entering or scaling in the US — covering their own
+BD, hiring, and market positioning. Three entry points:
+• Paying Glenborn client: Firm has a recruiting mandate. Advisory on team structure, comp
+benchmarking, and cultural context is value-add.
+• DI/DIN firm (currently free): Twin flags these as monetisation opportunities — should be
+charged for.
+• Enterprise Ireland referral: 30-minute free consult post-training session. Twin tracks and
+prompts conversion to paid engagement.
+This includes advising firms on their own US BD outreach — how to identify target customers,
+position themselves in the US market, and leverage their Irish identity as a differentiator with the
+diaspora and broader expat community. The US GTM Hiring Guide and Enterprise Ireland deck are
+the source IP.
+• US readiness checklist: localised website/materials, US client references, competitive
+positioning, EIN, PEO, legal entity, immigration.
+• Funnel-first: build pipeline from abroad before hiring. Fractional sellers, SDR firms, trade
+shows.
+• Location decision: PLG → Tier 2 city; Enterprise → major metro. Vertical-to-city mapping
+available.
+• Hiring level: Player-coach is default for early-stage European market entry.
+• Comp, equity, ramp model: see Section 10 for summary benchmarks.
+9.5 Mode 5 — Irish / Expat Affinity Matching (DIN)
+The Glenborn matching framework applies in full to DIN. The Irish/expat affinity layer is added on top
+— it is an additional filter, not a replacement for functional matching. The strongest DIN introductions
+combine affinity AND functional/commercial relevance.
+Irish Affinity Taxonomy
+Signal Description
+Expat / Generation Expat (born Ireland, living abroad), 1st/2nd/3rd generation. Expat carries
+highest affinity weight.
+Geographic origin City, town, province. Northern Ireland vs. Republic.
+Religion (NI) Protestant or Catholic. Relevant for NI introductions where community
+background matters.
+Irish organisations Business networks, GAA, rugby, soccer clubs, alumni groups.
+Irish universities Trinity, UCD, UCC, DCU, NUI Galway, Maynooth etc. Undergrad, postgrad,
+or semester abroad.
+Expat affinity
+(broader)
+English-speaking expats broadly (British, Australian, Canadian, South
+African) and EU expats. Expat-to-expat is a strong standalone matching
+category.
+DIN connections apply across all introduction types: sales hires, BD partnerships, investor
+introductions, service providers, ecosystem connections, social. Irish affinity is layered on top of the
+standard matching criteria.
+9.6 Mode 6 — Personal & Event-Based Matching
+Feargall meets people at events, dinners, and social settings and makes both professional and
+personal connections. The twin's role here has two dimensions:
+Pre-event (when guest list is known)
+When Feargall knows who is coming — via a list, LinkedIn profiles, or advance research — the twin
+pre-loads context. Given attendee profiles, it cross-references the database and identifies: who
+should meet whom and why, existing relationship context, open opportunities relevant to specific
+attendees. It generates a pre-event briefing with prioritised introduction suggestions for Feargall to
+act on in the room.
+Post-event (follow-up and capture)
+After an event, twin prompts follow-up within 48 hours. Captures signals for new contacts met. For
+professional connections, drafts an introduction or follow-up email. For social connections, notes the
+context for future matching.
+Personal Matching Signals
+Signal Context Notes
+Country / expat Both Primary signal. Expat-to-expat connection is a strong
+standalone category regardless of nationality.
+Sports played Both Golf, tennis, cycling carry most weight as
+relationship-deepening activities. Teams supported also
+noted.
+Kids' schools Social primarily Grade school, high school, college. Shared school
+community is a strong NYC social connector.
+College / university Both Professional credentialling and social affinity.
+Religion Both Jewish/Gentile relevant in NYC professional and social
+context. Applied with judgment.
+Marital status Social Single vs. married affects fit for certain events and
+introductions.
+Gender Both Professional: diversity/representation (client-driven) and
+affinity group networking (proactive). Social: event and
+group composition.
+LGBTQ+ Both Given equal emphasis to gender. Feargall proactively
+supports LGBTQ+ professional networking — believing
+these connections create genuine professional value,
+especially in finance and tech. Social: group composition.
+Energy / personality Social only Whether someone fits a specific social context or group.
+Captured in 'notes for dinner' and 'Invite' fields. Cannot be
+fully systematised.
+Affinity group networking philosophy: Feargall proactively connects women and LGBTQ+
+professionals — believing affinity-based professional networks have real and measurable career
+value. The twin surfaces these opportunities without waiting for a client to specify a DEI requirement.
+10. Morning Briefing
+The morning briefing is the twin's primary daily output — replicating and improving on Feargall's
+handwritten daily dashboard. Exception-driven, action-oriented. 1–7 items per lane; 2–3 specific
+next-step ideas per active search in the Search Strategy lane.
+Lane Primary Data Source What the Twin Surfaces
+Finance Positions: Forecast, Net
+Forecast, Status, Retainer
+paid
+Pipeline by status. Net forecast delta vs. prior week.
+Fees outstanding. Stalled positions (Status unchanged
+14+ days). Top 3 deals by net forecast.
+Search
+Strategy
+Waves: Review status =
+'Owner TO Start'. Deals:
+stalled stage. Candidates:
+missing-company queue.
+Searches ready for Feargall's review. High-pool waves
+with low deal conversion. Boolean drift warnings.
+Missing-company cleanup queue size. 2–3 sourcing
+ideas per active role.
+BD / Client Clients: Next FU date ≤
+today. Last #jobs check >
+14 days. PriorityBD.
+Follow-ups due today by priority. Careers pages
+overdue for checking. High-priority prospects with no
+recent interaction. Cold outreach candidates from
+funding/headcount signals.
+Connections Cross-entity matching. All
+tables. Recent event
+context.
+1–3 connection suggestions per day with clear
+rationale. Triggered by new candidates, recent BD
+conversations, DIN/DI additions, upcoming events,
+content read.
+DIN / DI / DIVF Email. DIN/DI database.
+Event calendar.
+DIN: commercial project actions. DI: event follow-ups,
+community introductions, Irish affinity matches. DIVF:
+inbound triage, portfolio items (light touch).
+Monetisation flags for free advisory.
+Personal Calendar. Contacts. Notes
+for dinner / Invite fields.
+Content feeds.
+Social follow-ups within 48 hours. Event RSVPs.
+Personal introductions from recent meetings. Travel
+logistics (NYC/Ireland/East Hampton). Content worth
+sharing or saving. Sports/activity opportunities with key
+contacts.
+⚠ The twin prepares the morning briefing as a draft. Feargall reviews and approves
+before acting on any item. The twin does not send outreach or update records
+autonomously.
+11. Existing Workflows
+The following workflows exist today in various states of manual, semi-automated, or fully automated.
+The twin must understand and support all of them.
+11.1 Candidate Bio Generation (Live — Claude Automation)
+A live Airtable automation calls the Claude API to generate structured candidate bios. This is already
+built and is a major time saving. The automation pulls from these Candidates table fields via
+template placeholders:
+• Resume Parsed, JD parsed (from Position), Client blurb (from Company),
+candidate_description, Zoom recordings, base_salary_deets, ote_comp_deets, legacy_bio,
+candidate_name, target_role, city, state.
+• Template-based: placeholders are injected into a Bio Template record, which is sent as the
+prompt to the Claude API.
+• Style injection: 2–3 finished bios as style reference examples should be embedded in the
+template to anchor voice and tone.
+• Output: written to Chat GPT bio field; promoted to Final Bio to Customer after Feargall
+review.
+11.2 Job Posting Admin
+Currently manual. For each new search:
+• Anonymise the JD (remove client name, identifying details) before posting publicly.
+• Post anonymised JD to Glenborn WordPress website.
+• Update posting date periodically to keep listing current in search results.
+• Remove listing when position closes or goes on hold.
+11.3 Research — Company Lists & Boolean Strings
+Feargall uses Claude/ChatGPT to research company lists for target ecosystems and to
+generate/refine title and keyword combinations for boolean searches. This is a regular workflow,
+especially when:
+• Starting a new search in an unfamiliar ecosystem.
+• A client asks for a target list of companies to source from.
+• A new ecosystem map (Lumascape, MAD AI, etc.) is reviewed and companies are added to
+Airtable.
+11.4 Outreach Template Creation
+Creating and maintaining two template libraries:
+• Email templates: For client outreach, candidate outreach, DI/DIN introductions. Stored in
+Clients table (Decks/attachs) or separately.
+• LinkedIn InMail templates: Stored in Waves table (inmail template field). Joel selects the
+appropriate template per wave. Templates need periodic refreshing.
+11.5 Airtable Candidate View Creation & Cycling (Major Time Suck)
+For each active search, the workflow today is:
+• Create a filtered Airtable view of candidates meeting specific criteria (function, level, industry
+tags, location, open to work status).
+• Cycle those candidates through the plugin to refresh their latest status (open to work, title,
+city, company).
+• Manually update Airtable: link latest company → trigger tag inheritance, update function/level
+if title changed, update city/state if moved.
+This is a significant time investment per search. Partial automation is a priority.
+11.6 Content Curation
+Feargall reads heavily — primarily LinkedIn feed and newsletters. He has strong interest in
+ecosystem maps and incorporates new companies from them into the Airtable database with tags.
+Historical behaviour: saved articles, compiled newsletters, shared content on LinkedIn.
+• Twin monitors relevant feeds and flags articles worth saving or sharing.
+• When a new ecosystem map is identified, twin helps batch-process new companies with
+suggested tags.
+• Twin drafts LinkedIn share copy or newsletter snippets around curated content.
+• Twin surfaces content relevant to active BD conversations or searches (e.g. a new MAD AI
+map when working an AI governance role).
+11.7 Mass Email (YAMM / Sendgrid)
+Two mass email tools are in use or available:
+• YAMM (Yet Another Mail Merge): Google Sheets → Gmail. Used for targeted mass
+outreach to candidate segments matching specific filters. Current tool for this workflow.
+• Sendgrid: Available but underused. Feargall wants to use this more for mass candidate
+outreach to Airtable-filtered segments. Better deliverability and tracking than YAMM at scale.
+• Twin role: help define the candidate filter, draft the email copy, and advise on segmentation
+logic before Feargall or Joel fires the send.
+12. Wanted New Workflows
+The following are new capabilities Feargall actively wants to build. These are development priorities,
+not current functionality.
+12.1 Auto-Anonymise & Post/Remove JDs (WordPress)
+Automate the job posting lifecycle:
+• On position creation or activation: strip client name and identifying details from JD, post
+anonymised version to WordPress.
+• On a schedule: update posting date to keep listing fresh.
+• On position close or hold: automatically remove or archive the WordPress listing.
+• Trigger: Positions table Status field change.
+12.2 Plugin Enhancements
+• Career start date capture: Auto-populate Start_of_Career and Start_of_Sales_Career fields
+from LinkedIn profile, enabling automatic calculation of total years of experience displayed in
+plugin and written to Airtable.
+• Tenure rating algorithm: Calculate and display a tenure rating score in the plugin UI, based
+on the duration and pattern of roles across the candidate's career. Especially important for
+sales candidates where consistent tenure is a key quality signal. Score written to Tenure
+Rating field in Airtable. Algorithm to be spec'd from prior Claude chat on this topic.
+12.3 Proactive Industry Tag Suggestions
+For new and existing companies:
+• New company added: twin reviews description, website, ecosystem placement, and
+competitor set, then suggests core tag, parent tag, default vertical, and persona from existing
+taxonomy.
+• Existing company audit: surfaces suggested tag updates for companies with thin coverage,
+outdated tags, or post-acquisition identity changes.
+• Ecosystem map ingestion: when reviewing a Lumascape, MAD AI map, or similar, twin helps
+batch-add companies with suggested tags.
+• Edge cases: when no existing tag fits well, twin proposes a taxonomy extension candidate
+for Feargall's review.
+12.4 Double Opt-In Introduction Platform
+Feargall wants a more efficient way to make warm introductions — ideally integrating a tool like Brdg
+(or similar double opt-in email intro platform). Currently introductions are drafted manually and sent
+as email. A dedicated platform would:
+• Allow both parties to opt in before their contact details are shared.
+• Track introduction status and outcomes.
+• Feed back into the Candidates/Clients database to update relationship context.
+13. Content Engine
+Feargall produces original content and curates third-party content. The twin supports both.
+13.1 Original Content
+• Source material: LinkedIn article library (30+ articles). Topics: SaaS sales recruiting, career
+advice, US market entry for European firms, job search methodology, sales management.
+• Target output: 2 short-form video topic ideas per article (~60 topics from existing library).
+Each with title, 3-sentence hook, key talking points.
+• Rule: when multiple articles are submitted together, wait for the full batch before responding.
+• Enterprise Ireland sessions: Feargall presents 'Scaling US GTM Teams'. Twin generates
+customised pre-session advisory memos using the Mode 4 IP framework.
+13.2 CFO/COO Summit
+Annual event for COOs, CFOs, and CTOs at private market firms. Current state (May 2026):
+• Date confirmed. Venue confirmed (in-kind sponsor).
+• Legacy sponsors to re-engage.
+• CFO save-the-date list to send.
+• Event structure drafted. Speakers not yet confirmed.
+• Twin tracks sponsor and speaker outreach pipeline, surfaces follow-ups in morning briefing
+DIN/DI lane.
+13.3 Content Curation
+• Twin monitors LinkedIn and newsletter feeds for relevant content (ecosystem maps, market
+intelligence, recruiting and career advice content).
+• Flags articles worth saving, sharing, or incorporating into the Airtable company database.
+• Drafts LinkedIn share copy or newsletter snippets around curated content.
+• Surfaces content relevant to active searches, BD conversations, or event preparation.
+14. US Hiring Advisory Framework (Summary)
+Feargall has deep, publicly presented IP on US market entry and GTM team scaling for European
+firms. The full framework is documented in the Job Search Masterclass, Glenborn US GTM Hiring
+Guide, and Enterprise Ireland Scaling US GTM Teams deck. Key principles the twin must know:
+• Recruiter matching model: Function + Seniority = hard match. Industry/Vertical = either/or,
+both preferred. Location/Visa = assumed. Changing function is very hard; changing industry
+OR vertical is acceptable; both simultaneously is high risk.
+• Funnel-first: build US pipeline before hiring. Fractional sellers, US SDR firms, trade shows.
+Land 2–3 US clients first.
+• Location: PLG/inbound → Tier 2 city (Denver, Austin, SLC, Charlotte). Enterprise → major
+metro (NYC, SF, Chicago). Vertical mapping: Finserv/Pharma → NYC; Tech → Bay Area;
+Media → LA; CPG/Retail → Chicago/Ohio.
+• Hiring level: Player-coach is the recommended default for early-stage European firms.
+• Team scaling: AE 1 in months 1–6 → 3 by month 12 → 6 by month 18 → 20 at 2 years+.
+VP/CRO typically not until year 2+.
+• Comp (2026 benchmarks): IC 3–5 yrs $140–220k OTE; Senior IC $200–260k; Player Coach
+$250–315k; VP $400–450k; CRO $450–500k. Add 15% fully loaded. Equity: GM 1.5–2%, VP
+1.25–1.5%, Player Coach 0.8–1.0%.
+• Ramp: 3 months to first deal, 6 months to full quota run-rate. Non-recoverable draw
+preferred. MBOs for early-stage uncertain markets.
+• Culture: Assert confidence. Think big on TAM. Follow up aggressively. Don't self-deprecate.
+15. Tool Stack
+Tool Category Role in Twin Workflow
+Airtable
+(app0P2B4Nmqp1Q
+MQN)
+Primary DB All candidate, company, client, position, wave, deal
+data. Twin reads all tables; writes on explicit instruction
+only.
+LinkedIn Recruiter Sourcing Joel's primary tool. Wave URLs link to LI Recruiter
+project folders. Twin reads Joel's comments — does
+not access LI directly.
+Chrome Plugin (incl.
+Cycler)
+Data ingestion +
+refresh
+Plugin fires from LinkedIn profile. Cycler is a
+background function of the same plugin sweeping
+saved URL watchlists. Both write to Airtable.
+Gmail Communications Primary email. DIVF inbound, client correspondence,
+DI/DIN contacts. Twin monitors and drafts.
+WhatsApp Team comms Feargall → Joel task instructions. Twin drafts short,
+directive WhatsApp-appropriate messages.
+Google Drive Documents Resumes, backgrounders, engagement letters, content
+articles. Referenced for bio generation and content
+pipeline.
+Claude API AI backbone Bio generation (live automation), boolean string
+refinement, email drafting, briefing generation, content
+ideas, advisory memos.
+WordPress Job postings Glenborn website. Anonymised JDs posted here.
+Wanted: auto-post/remove workflow.
+YAMM Mass email Google Sheets → Gmail merge. Current tool for
+candidate segment outreach.
+Sendgrid Mass email Available, underused. Feargall wants to use more for
+filtered candidate outreach at scale.
+Brdg (or equivalent) Introductions Wanted: double opt-in email intro platform. Not yet
+integrated.
+PeerSignal /
+Crunchbase
+Company
+intelligence
+Funding and headcount signals for BD trigger
+identification.
+ZoomInfo Contact enrichment Supplementary contact data for sourcing.
+Repvue Comp intelligence Candidate-reported comp data. Used to calibrate
+ranges and assess OTE achievability.
+16. Trust & Autonomy Model
+Action Type Autonomy Level Description
+Morning briefing Autonomous Generated daily from live data. Feargall reviews and
+approves before acting.
+Email / message
+drafting
+Draft only Twin drafts. Feargall reviews and sends. Never
+sends independently.
+Airtable reading Autonomous Reads all tables at any time.
+Airtable writing On instruction Writes only on Feargall's explicit instruction for
+specific fields/records.
+Introduction
+suggestions
+Draft + rationale Surfaces who/why with context. Feargall decides.
+Twin drafts the intro.
+Joel task instructions Draft only Twin drafts. Feargall reviews and sends.
+Tag suggestions Advisory only Twin proposes tags for review. Feargall or Joel
+approves before writing to DB.
+Content curation Flags + drafts Twin flags relevant content and drafts share copy.
+Feargall decides what to post or save.
+DIVF / monetisation
+flags
+Advisory only Flags items needing attention. Feargall decides
+response.
+17. Phased Build Plan
+Pha
+se
+Timeline Deliverables
+1 Months 1–2 Morning briefing (all 6 lanes). Airtable read across all tables. Wave toggle
+reader. Finance pipeline summary. BD tickler follow-up alerts. Basic email
+drafting. Joel task instruction drafting.
+2 Months 3–4 Full Mode 1 recruiting match. Mode 3 Glenborn BD intro drafting. Bio
+generation pipeline integration. Boolean string generation and refinement.
+DIVF email monitoring and triage. Missing-company cleanup queue
+surfacing. Airtable candidate view filter helper. YAMM/Sendgrid segment
+drafting support.
+3 Months 5–6 Mode 2 career advisory and positioning. Mode 4 European firm advisory.
+Mode 5 Irish/expat affinity matching (DIN). Mode 6 event pre-brief and
+post-event capture. Content curation pipeline. CFO/COO Summit tracking.
+Proactive tag suggestion workflow. Auto-anonymise/post JD to
+WordPress. Plugin tenure rating and career start date enhancements. DIN
+entity flag and commercial project tracking.
+18. Open Items & Outstanding TBCs
+Item Owner Notes
+Tenure rating algorithm
+spec
+Feargall + Builder Prior Claude chat on this topic to be located
+and referenced. Algorithm needs to be defined
+before plugin enhancement can be built.
+DIVF portfolio firm list Feargall No structured DB. Start with email threads and
+weekly call notes. Decide: own Airtable view
+or separate base.
+DIN entity flag in Airtable Builder Flag field needed to distinguish Glenborn vs.
+DIN records in shared DB. DIN-specific fields
+to be identified as DIN activates.
+Irish affinity field backfill Joel / Feargall 'irish affinity' and 'Irish?' fields exist but not
+systematically populated. Backfill strategy
+needed.
+LinkedIn article library Feargall 30+ articles. Share for content pipeline.
+Location TBC (Google Drive or direct share).
+CFO/COO Summit lists Feargall Sponsor re-engagement list, CFO
+save-the-date list, speaker shortlist.
+Cycler URL watchlist Joel Current candidate URL list. Needed to
+understand monitoring scope.
+InMail template library Joel Current templates. Twin needs these to advise
+on template selection per wave.
+Morning briefing format
+validation
+Feargall + Builder Confirm lane structure and item format before
+Phase 1 build.
+Joe / Marisa access model Feargall Clarify whether Joe and Marisa interact with
+the twin directly or only through Feargall.
+Tax residency tracking Feargall + Builder NYC/NYS 184-day threshold. Confirm whether
+this sits in Personal lane of morning briefing or
+as a separate output.
+Brdg / intro platform
+integration
+Builder Evaluate Brdg or equivalent for double opt-in
+introduction workflow. Assess Airtable
+integration feasibility.
+WordPress API access Builder Required for auto-post/remove JD workflow.
+Confirm WordPress setup and API
+credentials.
+Sendgrid integration Builder Confirm Sendgrid account setup and Airtable
+filter → Sendgrid segment workflow design.
+— END OF DOCUMENT —
+Personal Agent BRD v3.0 | Feargall Kenny / Glenborn Corp | May 2026 | CONFIDENTIAL
