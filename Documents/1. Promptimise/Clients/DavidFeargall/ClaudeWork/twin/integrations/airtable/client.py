@@ -7,7 +7,17 @@ import structlog
 from tenacity import retry, stop_after_attempt, wait_exponential
 
 from ..base import ApprovalGate, IntegrationClient, WritePermission
-from .tables import Table
+from .tables import (
+    Table,
+    EXPECTED_FIELD_COUNTS,
+    COMPANY_KEY_FIELDS,
+    CANDIDATE_MATCHING_FIELDS,
+    CLIENT_KEY_FIELDS,
+    DEAL_KEY_FIELDS,
+    INDUSTRY_TAG_FIELDS,
+    POSITION_KEY_FIELDS,
+    WAVE_KEY_FIELDS,
+)
 
 log = structlog.get_logger()
 
@@ -109,6 +119,58 @@ class AirtableClient(IntegrationClient):
         resp.raise_for_status()
         log.info("airtable_write_executed", table=table.value, record_id=record_id)
         return resp.json()
+
+    async def validate_schema(self) -> dict:
+        """Fetch live schema from Airtable metadata API and compare against expected field counts.
+
+        Uses GET /meta/bases/{base_id}/tables which requires the schema.bases:read PAT scope.
+        Returns {table_name: {"expected": N, "actual": M, "status": "ok"|"mismatch", "missing_key_fields": [...]}}.
+        """
+        # Key fields lookup per table
+        key_fields_map = {
+            Table.ALL_COMPANIES: COMPANY_KEY_FIELDS,
+            Table.CANDIDATES: CANDIDATE_MATCHING_FIELDS,
+            Table.CLIENTS: CLIENT_KEY_FIELDS,
+            Table.POSITIONS: POSITION_KEY_FIELDS,
+            Table.WAVES: WAVE_KEY_FIELDS,
+            Table.DEALS: DEAL_KEY_FIELDS,
+            Table.INDUSTRY_TAGS: INDUSTRY_TAG_FIELDS,
+        }
+
+        # Metadata API uses a different base URL than the records API
+        meta_url = f"https://api.airtable.com/v0/meta/bases/{self._base_id}/tables"
+        resp = await self._http.get(
+            meta_url,
+            headers={"Authorization": f"Bearer {self._pat}"},
+        )
+        resp.raise_for_status()
+        meta_tables = resp.json().get("tables", [])
+
+        # Build lookup: table name -> list of field names
+        actual_schema: dict[str, list[str]] = {}
+        for t in meta_tables:
+            actual_schema[t["name"]] = [f["name"] for f in t.get("fields", [])]
+
+        results = {}
+        for table in Table:
+            expected_count = EXPECTED_FIELD_COUNTS.get(table, 0)
+            actual_fields = actual_schema.get(table.value, [])
+            actual_count = len(actual_fields)
+            status = "ok" if actual_count == expected_count else "mismatch"
+
+            # Check which key fields are missing
+            required_fields = key_fields_map.get(table, [])
+            missing = [f for f in required_fields if f not in actual_fields]
+
+            results[table.value] = {
+                "expected": expected_count,
+                "actual": actual_count,
+                "status": status,
+                "missing_key_fields": missing,
+            }
+
+        log.info("schema_validated", results=results)
+        return results
 
     async def close(self):
         await self._http.aclose()

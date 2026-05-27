@@ -82,6 +82,56 @@ async def cli_loop(agent: Agent):
             cache.close()
             continue
 
+        if user_input.strip().lower() == "schema":
+            from twin.integrations.airtable import AirtableClient
+            from twin.integrations.base import ApprovalGate
+            settings = get_settings()
+            gate = ApprovalGate()
+            client = AirtableClient(
+                pat=settings.airtable_pat,
+                base_id=settings.airtable_base_id,
+                approval_gate=gate,
+            )
+            try:
+                results = await client.validate_schema()
+                print("\n  Airtable Schema Audit")
+                print("  " + "-" * 60)
+                for table_name, info in results.items():
+                    status_icon = "+" if info["status"] == "ok" else "!"
+                    print(f"  [{status_icon}] {table_name:<20} "
+                          f"expected={info['expected']}  actual={info['actual']}  "
+                          f"status={info['status']}")
+                    if info["missing_key_fields"]:
+                        print(f"        missing key fields: {', '.join(info['missing_key_fields'])}")
+                print()
+            finally:
+                await client.close()
+            continue
+
+        if user_input.strip().lower() == "sync":
+            from twin.integrations.airtable import AirtableClient, AirtableCache, AirtableSync
+            from twin.integrations.base import ApprovalGate
+            settings = get_settings()
+            gate = ApprovalGate()
+            client = AirtableClient(
+                pat=settings.airtable_pat,
+                base_id=settings.airtable_base_id,
+                approval_gate=gate,
+            )
+            cache = AirtableCache()
+            syncer = AirtableSync(client=client, cache=cache, settings=settings)
+            try:
+                results = await syncer.full_sync()
+                print("\n  Airtable Full Sync Results")
+                print("  " + "-" * 40)
+                for table_name, count in results.items():
+                    print(f"  {table_name:<20} {count} records")
+                print()
+            finally:
+                await client.close()
+                cache.close()
+            continue
+
         response = await agent.process(user_input)
         print(f"\n{response}\n")
 

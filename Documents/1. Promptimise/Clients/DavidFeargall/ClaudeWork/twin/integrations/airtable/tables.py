@@ -67,3 +67,11 @@ CLIENT_KEY_FIELDS = [
     "Next FU date", "Last FU date", "Last #jobs check",
     "PriorityBD", "Status", "FU notes", "Position Names",
 ]
+
+COMPANY_KEY_FIELDS = [
+    "Company_name", "core industry tag", "parent tag", "vertical tag",
+    "persona/functional tag", "City", "State", "Country",
+    "# Employees", "Funding Stage", "Website",
+]
+
+INDUSTRY_TAG_FIELDS = ["Tag name"]
