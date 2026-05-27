@@ -23,7 +23,9 @@ async def cli_loop(agent: Agent):
     print("\n=== Feargall's Digital Twin ===")
     print(f"Entity context: {agent.entity_context.value}")
     print("Type 'quit' to exit, 'briefing' for morning briefing,")
-    print("'health' for system status, 'approvals' for pending writes.\n")
+    print("'health' for system status, 'credentials' for integration check,")
+    print("'approvals' for pending writes, 'schema' for Airtable schema audit,")
+    print("'sync' for full Airtable sync.\n")
 
     while True:
         try:
@@ -41,6 +43,17 @@ async def cli_loop(agent: Agent):
             health = await agent.health_check()
             for k, v in health.items():
                 print(f"  {k}: {v}")
+            continue
+
+        if user_input.strip().lower() == "credentials":
+            creds = settings.validate_credentials()
+            print("\n  Integration Credentials Status")
+            print("  " + "-" * 34)
+            for name, configured in creds.items():
+                status = "OK" if configured else "MISSING"
+                symbol = "+" if configured else "-"
+                print(f"  [{symbol}] {name:<12} {status}")
+            print()
             continue
 
         if user_input.strip().lower() == "approvals":

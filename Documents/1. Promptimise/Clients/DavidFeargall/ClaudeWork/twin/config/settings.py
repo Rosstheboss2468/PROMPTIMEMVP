@@ -58,6 +58,18 @@ class Settings(BaseSettings):
 
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 
+    def validate_credentials(self) -> dict[str, bool]:
+        """Check which integrations have valid (non-empty) credentials."""
+        return {
+            "anthropic": bool(self.anthropic_api_key),
+            "airtable": bool(self.airtable_pat),
+            "google": bool(self.google_client_id and self.google_client_secret),
+            "wordpress": bool(self.wordpress_url and self.wordpress_app_password),
+            "sendgrid": bool(self.sendgrid_api_key),
+            "voice": bool(self.deepgram_api_key),
+            "vector": bool(self.pinecone_api_key),
+        }
+
 
 @lru_cache
 def get_settings() -> Settings:
