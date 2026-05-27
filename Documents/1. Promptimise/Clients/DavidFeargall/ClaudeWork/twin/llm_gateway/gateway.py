@@ -52,7 +52,7 @@ class LLMGateway:
     """
 
     def __init__(self, api_key: str, default_model: str, complex_model: str):
-        self._client = anthropic.Anthropic(api_key=api_key)
+        self._client = anthropic.AsyncAnthropic(api_key=api_key)
         self._default_model = default_model
         self._complex_model = complex_model
         self._total_input_tokens = 0
@@ -88,7 +88,7 @@ class LLMGateway:
         log.info("llm_request", model=model, entity=entity_context.value,
                  complex=use_complex_model)
 
-        response = self._client.messages.create(
+        response = await self._client.messages.create(
             model=model,
             max_tokens=max_tokens,
             system=system_messages,

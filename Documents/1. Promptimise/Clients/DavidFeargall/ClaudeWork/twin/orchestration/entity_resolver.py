@@ -68,8 +68,8 @@ class EntityResolver:
         """Classify user input and update current context."""
         lowered = user_input.lower().strip()
 
-        # Check explicit switch commands first
-        for command, entity in _SWITCH_COMMANDS.items():
+        # Check explicit switch commands first (longest match wins)
+        for command, entity in sorted(_SWITCH_COMMANDS.items(), key=lambda x: len(x[0]), reverse=True):
             if command in lowered:
                 self._current = entity
                 return self._current
