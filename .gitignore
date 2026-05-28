@@ -1,0 +1,49 @@
+# =============================================================
+# Root-level .gitignore — repo root is C:/Users/ross
+# Block EVERYTHING by default, then whitelist project paths.
+# =============================================================
+
+# Block everything
+/*
+!/.gitignore
+
+# --- Whitelisted project paths ---
+!/Documents
+/Documents/*
+!/Documents/1. Promptimise
+/Documents/1. Promptimise/*
+!/Documents/1. Promptimise/Clients
+/Documents/1. Promptimise/Clients/*
+!/Documents/1. Promptimise/Clients/DavidFeargall
+/Documents/1. Promptimise/Clients/DavidFeargall/*
+!/Documents/1. Promptimise/Clients/DavidFeargall/ClaudeWork
+!/Documents/1. Promptimise/Openclaw2
+!/Documents/1. Promptimise/polybot2.0
+!/Documents/GitHub
+/Documents/GitHub/*
+!/Documents/GitHub/Promptimise.ai
+
+# --- Always ignored, everywhere, forever ---
+.claude/
+node_modules/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.log
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
